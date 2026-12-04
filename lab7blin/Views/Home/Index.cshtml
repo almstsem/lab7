@@ -1,0 +1,50 @@
+﻿@{
+    ViewData["Title"] = "Главная";
+}
+
+
+<h1>@ViewData["Text"]</h1>
+
+<ol type="A">
+    @for (int i = 1; i <= 3; i++)
+    {
+        <li>элемент @i списка</li>
+    }
+</ol>
+
+<h2>Форма</h2>
+<form method="post">
+
+ 
+    <div class="form-check">
+        <input class="form-check-input" type="checkbox" name="chk1" id="chk1">
+        <label class="form-check-label" for="chk1">Чек-бокс 1</label>
+    </div>
+    <div class="form-check">
+        <input class="form-check-input" type="checkbox" name="chk2" id="chk2">
+        <label class="form-check-label" for="chk2">Чек-бокс 2</label>
+    </div>
+
+    <div class="mt-3">
+        <input type="radio" name="radio" value="1" id="r1"> <label for="r1">Радио-1</label>
+        <input type="radio" name="radio" value="2" id="r2"> <label for="r2">Радио-2</label>
+        <input type="radio" name="radio" value="3" id="r3"> <label for="r3">Радио-3</label>
+    </div>
+
+    <div class="mt-3">
+        <label>Выберите элемент:</label>
+        <select class="form-select" name="selectedItem" asp-items="@ViewData["Lst"] as SelectList">
+        </select>
+    </div>
+
+    <div class="mt-3">
+        <label>Логин:</label>
+        <input type="text" class="form-control" name="login" placeholder="Введите логин" />
+    </div>
+    <div class="mt-3">
+        <label>Пароль:</label>
+        <input type="password" class="form-control" name="password" placeholder="Введите пароль" />
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-3">Отправить</button>
+</form>
